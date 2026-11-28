@@ -6,15 +6,23 @@ using UnityEngine.SceneManagement;
 public class Menu : MonoBehaviour
 {
     [SerializeField] private GameObject? menuScreen;
+    [SerializeField] private PhoneShopController? phoneShopController;
     private bool menuOpen;
 
     private void Update()
     {
-        if (menuScreen != null)
+        if (menuScreen != null && Keyboard.current != null)
         {
             if (Keyboard.current.escapeKey.wasPressedThisFrame)
             {
-                ToggleMenu();
+                if (phoneShopController != null && phoneShopController.GetShopActive())
+                {
+                    phoneShopController.CloseShop();
+                }
+                else
+                {
+                    ToggleMenu();
+                }
             }
         }
     }
