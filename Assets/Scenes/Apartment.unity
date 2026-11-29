@@ -10070,6 +10070,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
   inventoryCanvas: {fileID: 45432544}
   inventoryBox: {fileID: 1080548625409608610, guid: d7b3406ac86f53a4a95b5126a3456284, type: 3}
+  selectetBox: {fileID: -3279679887875882900, guid: b32088f574df8d14cbc1287fd6845447, type: 3}
+  unSelectetBox: {fileID: -433485679005941282, guid: 09189e891a8b2447b8e22a5f9d9ca3de, type: 3}
 --- !u!1 &1289634951
 GameObject:
   m_ObjectHideFlags: 0
