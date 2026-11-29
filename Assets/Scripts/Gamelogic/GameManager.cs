@@ -33,25 +33,13 @@ public class GameManager : MonoBehaviour
         //GiveAllValues();
     }
 
-    public void Collect(GameObject resource)
-    {
-        playerManager.Collect(resource);
-    }
+    public void Collect(GameObject resource) => playerManager.Collect(resource);
 
-    public void AddStress(int amount)
-    {
-        playerManager.AddStress(amount);
-    }
+    public void AddStress(int amount) => playerManager.AddStress(amount);
 
-    public void PauseGameplay()
-    {
-        waveManager.PauseGameplay();
-    }
+    public void PauseGameplay() => waveManager.PauseGameplay();
 
-    public void ResumeGameplay()
-    {
-        waveManager.ResumeGameplay();
-    }
+    public void ResumeGameplay() => waveManager.ResumeGameplay();
 
     public bool GetWaveRunning()
     {
@@ -121,24 +109,23 @@ public class GameManager : MonoBehaviour
         if (phoneShopController.GetShopActive()) phoneShopController.ToggleShop();
     }
 
+    public void ShowItemTutorial(GameObject item) => childManager.ShowTutorial(item);
+
+    public void CompleteItemTutorial() => childManager.CompleteTutorial();
+
+    public void UpdateText(InventoryEntry entry) => playerManager.GetInventory().TextChange(entry);
+
+    public bool AllowPause()
+    {
+        return waveManager.AllowPause();
+    }
+
+
     private void CheckForNullables()
     {
         if (playerManager == null) throw new InvalidOperationException(nameof(playerManager) + " fehlt");
         if (childManager == null) throw new InvalidOperationException(nameof(childManager) + " fehlt");
     }
 
-    public void ShowItemTutorial(GameObject item)
-    {
-        childManager.ShowTutorial(item);
-    }
 
-    public void CompleteItemTutorial()
-    {
-        childManager.CompleteTutorial();
-    }
-
-    public void UpdateText(InventoryEntry entry)
-    {
-        playerManager.GetInventory().TextChange(entry);
-    }
 }

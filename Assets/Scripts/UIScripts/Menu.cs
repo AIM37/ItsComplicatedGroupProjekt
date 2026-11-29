@@ -9,11 +9,12 @@ public class Menu : MonoBehaviour
     [SerializeField] private PhoneShopController? phoneShopController;
     private bool menuOpen;
 
+
     private void Update()
     {
         if (menuScreen != null && Keyboard.current != null)
         {
-            if (Keyboard.current.escapeKey.wasPressedThisFrame)
+            if (Keyboard.current.escapeKey.wasPressedThisFrame && GameManager.Instance.AllowPause())
             {
                 if (phoneShopController != null && phoneShopController.GetShopActive())
                 {

@@ -43,6 +43,7 @@ public class WaveManager : MonoBehaviour
     private float stressTimer = 0f;
     private bool waveRunning = true;
     private bool lastWaveWon = false;
+    private bool allowPause = true;
 
     private void Start()
     {
@@ -61,7 +62,7 @@ public class WaveManager : MonoBehaviour
     {
         if (!waveRunning)
         {
-            if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
+            if (Keyboard.current.spaceKey.wasPressedThisFrame)
             {
                 CheckIfLastWave();
             }
@@ -94,6 +95,7 @@ public class WaveManager : MonoBehaviour
 
     public void CheckIfLastWave()
     {
+        allowPause = true;
         if (lastWaveWon)
         {
             StartNextWave();
@@ -178,6 +180,7 @@ public class WaveManager : MonoBehaviour
         GameManager.Instance.DeactivateUnimportendUI();
         waveRunning = false;
         lastWaveWon = won;
+        allowPause = false;
 
         if (!won)
         {
@@ -209,6 +212,11 @@ public class WaveManager : MonoBehaviour
     public bool GetWaveRunning()
     {
         return waveRunning;
+    }
+
+    public bool AllowPause() 
+    {
+        return allowPause;
     }
 
     private void CheckForNullables()
