@@ -1682,12 +1682,12 @@ GameObject:
   - component: {fileID: 193503492}
   - component: {fileID: 193503491}
   m_Layer: 0
-  m_Name: Text (TMP)
+  m_Name: Backgroundmusic
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!82 &193503491
 AudioSource:
   m_ObjectHideFlags: 0

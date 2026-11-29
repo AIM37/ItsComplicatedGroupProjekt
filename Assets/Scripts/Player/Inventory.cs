@@ -11,6 +11,8 @@ public class Inventory : MonoBehaviour
     [SerializeField] private GameObject inventoryBox;
     private List<InventoryEntry> inventory = new();
     private int money;
+    [SerializeField] private Sprite selectetBox;
+    [SerializeField] private Sprite unSelectetBox;
 
     public void AddItem(GameObject item)
     {
@@ -32,8 +34,10 @@ public class Inventory : MonoBehaviour
     private void CreateNewSlot(GameObject item)
     {
         var newSlot = Instantiate(inventoryBox, inventoryCanvas.transform);
-        var newItem = new InventoryEntry { item = item, count = 1, slotPlace = newSlot };
+        var newItem = new InventoryEntry { item = item, count = 1, slotPlace = newSlot, selectetBox = selectetBox, unSelectetBox = unSelectetBox};
         inventory.Add(newItem);
+
+        if (inventory.Count == 1) inventory[0].Select();
 
         SpriteRenderer inventorySprite = newSlot.transform.Find("Collectable").GetComponent<SpriteRenderer>();
         Debug.Log(item.name);
@@ -93,4 +97,10 @@ public class InventoryEntry
     public GameObject item;
     public int count;
     public GameObject slotPlace;
+    public Sprite selectetBox;
+    public Sprite unSelectetBox;
+
+    public void Select() => slotPlace.GetComponent<Image>().sprite = selectetBox;
+
+    public void UnSelect() => slotPlace.GetComponent<Image>().sprite = unSelectetBox;
 }
