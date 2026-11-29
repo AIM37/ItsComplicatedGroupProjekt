@@ -126,4 +126,14 @@ public class GameManager : MonoBehaviour
         if (playerManager == null) throw new InvalidOperationException(nameof(playerManager) + " fehlt");
         if (childManager == null) throw new InvalidOperationException(nameof(childManager) + " fehlt");
     }
+
+    public void ShowItemTutorial(GameObject item)
+    {
+        childManager.ShowTutorial(item);
+    }
+
+    public void CompleteItemTutorial()
+    {
+        childManager.CompleteTutorial();
+    }
 }

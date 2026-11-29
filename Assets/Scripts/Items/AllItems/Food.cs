@@ -14,6 +14,8 @@ public class Food : Collectible
                     if (need.neededItem.name == this.gameObject.name.Replace("(Clone)", "").Trim())
                     {
                         need.SatisfyNeed();
+                        GameManager.Instance.CompleteItemTutorial();
+                        
                         return true;
                     }
                 }

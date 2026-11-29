@@ -5,6 +5,13 @@ using UnityEngine;
 public class ChildManager : MonoBehaviour
 {
     [SerializeField] private List<Child> childern;
+    [SerializeField] private GameObject tutorialArrowPrefab;
+    [SerializeField] private GameObject tutorialText;
+
+    private Dictionary<Child, GameObject> tutorialArrows = new();
+    private bool tutorialStarted = false;
+    private bool tutorialCompleted = false;
+    private Child tutorialChild;
 
     private void Start()
     {
@@ -22,6 +29,12 @@ public class ChildManager : MonoBehaviour
             {
                 child.UnofficialUpdate();
             }
+        }
+        if (tutorialStarted && !tutorialCompleted && tutorialChild != null)
+        {
+            tutorialArrows[tutorialChild].SetActive(
+                !tutorialChild.GivePlayerInRange()
+            );
         }
     }
 
@@ -44,6 +57,16 @@ public class ChildManager : MonoBehaviour
         newChild.transform.localScale = new Vector3(child.scale, child.scale, 1f);
         GameObject instantiate = Instantiate(child.ePrompt, newChild.transform.position + ePromptOffset, Quaternion.identity, transform);
         newChild.AddComponent<ChildObject>().Init(child, this, instantiate);
+
+        GameObject arrow = Instantiate(
+        tutorialArrowPrefab,
+        newChild.transform.position + new Vector3(0f, 0.9f, 0f),
+        Quaternion.identity,
+        transform
+        );
+
+        arrow.SetActive(false);
+        tutorialArrows[child] = arrow;
     }
 
     public bool CheckForSadChild()
@@ -65,4 +88,41 @@ public class ChildManager : MonoBehaviour
     {
         return childern;
     }
+
+    public void ShowTutorial(GameObject item)
+    {
+        if (tutorialStarted || tutorialCompleted)
+            return;
+
+        string itemName = item.name.Replace("(Clone)", "").Trim();
+
+        foreach (Child child in childern)
+        {
+            foreach (ChildNeed need in child.wantedItems)
+            {
+                if (need.neededItem.name == itemName)
+                {
+                    tutorialChild = child;
+                    tutorialArrows[child].SetActive(true);
+                    tutorialText.SetActive(true);
+                    tutorialStarted = true;
+                    return;
+                }
+            }
+        }
+    }
+
+    public void CompleteTutorial()
+    {
+        if (!tutorialStarted)
+            return;
+
+        foreach (GameObject arrow in tutorialArrows.Values)
+        {
+            arrow.SetActive(false);
+        }
+        tutorialText.SetActive(false);
+        tutorialCompleted = true;
+    }
+    
 }

@@ -15,8 +15,15 @@ public class PlayerManager : MonoBehaviour
         }
         Collectible script = item.GetComponent<Collectible>();
 
-        if (script.instantUse) script.UseItem(item);
-        else inventory.AddItem(item);
+        if (script.instantUse)
+        {
+            script.UseItem(item);
+        }
+        else
+        {
+            inventory.AddItem(item);
+            GameManager.Instance.ShowItemTutorial(item);
+        }
     }
 
     public void AddStress(int amount)
