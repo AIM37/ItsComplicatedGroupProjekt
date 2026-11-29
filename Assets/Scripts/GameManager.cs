@@ -136,4 +136,9 @@ public class GameManager : MonoBehaviour
     {
         childManager.CompleteTutorial();
     }
+
+    public void UpdateText(InventoryEntry entry)
+    {
+        playerManager.GetInventory().TextChange(entry);
+    }
 }

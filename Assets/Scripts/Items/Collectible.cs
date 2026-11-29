@@ -19,7 +19,7 @@ public abstract class Collectible : MonoBehaviour
 
              GameManager.Instance.Collect(gameObject);
              
-             gameObject.SetActive(false); //Nicht sauber, mach ich später besser
+             gameObject.SetActive(false);
         }
     }
 }

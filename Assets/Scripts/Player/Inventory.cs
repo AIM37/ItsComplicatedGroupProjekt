@@ -43,7 +43,7 @@ public class Inventory : MonoBehaviour
         TextChange(newItem);
     }
 
-    private void TextChange(InventoryEntry entry)
+    public void TextChange(InventoryEntry entry)
     {
         TMP_Text count = entry.slotPlace.transform.Find("Count").GetComponent<TMP_Text>();
         count.text = ($"{entry.count}x");

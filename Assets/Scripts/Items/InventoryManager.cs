@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class InventoryManager : MonoBehaviour //Muss in Inventory Manager umgeschrieben werden
+public class InventoryManager : MonoBehaviour
 {
     private int selectedIndex = 0;
     [SerializeField] private GameObject cigarettesTrapPrefab;
@@ -35,11 +35,12 @@ public class InventoryManager : MonoBehaviour //Muss in Inventory Manager umgesc
 
         if (Keyboard.current.eKey.wasPressedThisFrame)
         {
+            var currentItem = items[selectedIndex];
             if (!IsNearWorkDesk())
             {
-                var currentItem = items[selectedIndex].item;
-                currentItem.GetComponent<Collectible>().UseItem(currentItem);
+                currentItem.item.GetComponent<Collectible>().UseItem(currentItem.item);
             }
+            GameManager.Instance.UpdateText(currentItem);
         }
     }
 
