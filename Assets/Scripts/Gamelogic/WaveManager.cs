@@ -6,10 +6,17 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using UnityEngine.UIElements;
 
 public class WaveManager : MonoBehaviour
 {
+    private enum GameOverReason
+    {
+        None,
+        Hunger,
+        Fun,
+        Stress,
+        OtherChildNeed
+    }
 
     [Header("Wave Einstellungen")]
     [Tooltip("Echte Sekunden, die ein kompletter 24h Tag sind")]
@@ -31,6 +38,12 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Slider foodSlider;
     [SerializeField] private GameObject waveCompletet;
     [SerializeField] private GameObject gameoverText;
+
+    [Header("Game Over Artwork")]
+    [SerializeField] private UnityEngine.UI.Image gameOverImage;
+    [SerializeField] private Sprite hungerGameOverSprite;
+    [SerializeField] private Sprite funGameOverSprite;
+    [SerializeField] private Sprite stressGameOverSprite;
 
     [Header("Andere Systeme")]
     [SerializeField] private ResourceSpawner resourceSpawner;
@@ -71,9 +84,10 @@ public class WaveManager : MonoBehaviour
         UpdateTimer();
         UpdateUI();
 
-        if (LostWave())
+        GameOverReason gameOverReason = GetGameOverReason();
+        if (gameOverReason != GameOverReason.None)
         {
-            EndWave(false);
+            EndWave(false, gameOverReason);
             return;
         }
 
@@ -115,12 +129,36 @@ public class WaveManager : MonoBehaviour
         Inventory inventory = GameManager.Instance.GetInventory();
     }
 
-    private bool LostWave()
+    private GameOverReason GetGameOverReason()
     {
-        if (GameManager.Instance.GetHealth() <= 0)return true; 
-        if (GameManager.Instance.CheckForSadChild())return true;
+        if (GameManager.Instance.GetHealth() <= 0)
+            return GameOverReason.Stress;
 
-        return false;
+        foreach (Child child in GameManager.Instance.GetAllChildren())
+        {
+            if (child == null || child.wantedItems == null)
+                continue;
+
+            foreach (ChildNeed need in child.wantedItems)
+            {
+                if (need == null || need.currentStat > 0f)
+                    continue;
+
+                string itemName = need.neededItem != null
+                    ? need.neededItem.name.ToLowerInvariant()
+                    : string.Empty;
+
+                if (itemName.Contains("food") || itemName.Contains("hunger") || itemName.Contains("essen"))
+                    return GameOverReason.Hunger;
+
+                if (itemName.Contains("toy") || itemName.Contains("fun") || itemName.Contains("spaß") || itemName.Contains("spass"))
+                    return GameOverReason.Fun;
+
+                return GameOverReason.OtherChildNeed;
+            }
+        }
+
+        return GameOverReason.None;
     }
 
     private void StartNextWave()
@@ -164,7 +202,7 @@ public class WaveManager : MonoBehaviour
         return $"{hours:00}:{minutes:00}";
     }
 
-    void EndWave(bool won)
+    private void EndWave(bool won, GameOverReason reason = GameOverReason.None)
     {
         GameManager.Instance.DeactivateUnimportendUI();
         waveRunning = false;
@@ -176,6 +214,7 @@ public class WaveManager : MonoBehaviour
         if (!won)
         {
             gameoverText.SetActive(true);
+            ShowGameOverPanel(reason);
         }
         else
         {
@@ -183,6 +222,20 @@ public class WaveManager : MonoBehaviour
         }
 
         PauseGameplay();
+    }
+
+    private void ShowGameOverPanel(GameOverReason reason)
+    {
+        Sprite selectedSprite = reason switch
+        {
+            GameOverReason.Hunger => hungerGameOverSprite,
+            GameOverReason.Fun => funGameOverSprite,
+            GameOverReason.Stress => stressGameOverSprite,
+            _ => null
+        };
+
+        if (gameOverImage != null && selectedSprite != null)
+            gameOverImage.sprite = selectedSprite;
     }
 
     public void PauseGameplay()
