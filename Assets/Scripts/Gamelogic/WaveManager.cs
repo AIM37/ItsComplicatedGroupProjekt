@@ -15,12 +15,10 @@ public class WaveManager : MonoBehaviour
     [Tooltip("Echte Sekunden, die ein kompletter 24h Tag sind")]
     [SerializeField] private float waveDuration = 60f;
     [SerializeField] private float stressInterval = 10f;
-    [SerializeField] private int stressIncrease = 5;
 
     [Header("Steigende Schwierigkeit pro Welle")]
-    [SerializeField] private int extraStressPerWave = 2;
     [SerializeField] private float extraExSpeedPerWave = 0.4f;
-    [SerializeField] private int extraExDamagePerWave = 3;
+    [SerializeField] private float extraExDamagePerWave = 3f;
     [SerializeField] private float extraSpawnDelayPerWave = 0.4f;
 
     //Eigene UI Klasse erstellen
@@ -40,7 +38,6 @@ public class WaveManager : MonoBehaviour
 
     private int currentWave = 1;
     private float timeLeft;
-    private float stressTimer = 0f;
     private bool waveRunning = true;
     private bool lastWaveWon = false;
     private bool allowPause = true;
@@ -70,13 +67,6 @@ public class WaveManager : MonoBehaviour
         }
 
         timeLeft -= Time.deltaTime;
-        stressTimer += Time.deltaTime;
-
-        if (stressTimer >= stressInterval)
-        {
-            stressTimer -= stressInterval;
-            GameManager.Instance.AddStress(stressIncrease);
-        }
 
         UpdateTimer();
         UpdateUI();
@@ -136,14 +126,12 @@ public class WaveManager : MonoBehaviour
     private void StartNextWave()
     {
         currentWave++;
-        stressIncrease += extraStressPerWave;
-        exPartner.IncreaseDifficulty(extraExSpeedPerWave, extraExDamagePerWave);
-        resourceSpawner.IncreaseSpawnTime(extraSpawnDelayPerWave);
+        exPartner.IncreaseDifficulty(extraExSpeedPerWave * Mathf.Sqrt(currentWave), Mathf.RoundToInt(extraExDamagePerWave * Mathf.Sqrt(currentWave)));
+        resourceSpawner.IncreaseSpawnTime(extraSpawnDelayPerWave * Mathf.Sqrt(currentWave));
 
-        GameManager.Instance.AddStress(-15);
+        GameManager.Instance.AddLeben(-15);
 
         timeLeft = waveDuration;
-        stressTimer = 0f;
         waveRunning = true;
 
         waveCompletet.SetActive(false);

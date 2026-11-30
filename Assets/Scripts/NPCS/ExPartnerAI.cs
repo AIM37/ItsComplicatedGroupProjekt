@@ -187,7 +187,7 @@ public class ExPartnerAI : MonoBehaviour
         if (currentState == State.Pause)
             return;
 
-        GameManager.Instance.AddStress(stressDamage);
+        GameManager.Instance.AddLeben(stressDamage);
 
         // Nach einem Treffer geht der ExPartner in den Zustand "Pause" (Grau)
         currentState = State.Pause;

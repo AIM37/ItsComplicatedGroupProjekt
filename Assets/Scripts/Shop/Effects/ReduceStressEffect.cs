@@ -10,7 +10,7 @@ public class ReduceStressEffect : ItemEffect
 
     public override void ApplyEffect(GameObject target)
     {
-        GameManager.Instance.AddStress(-stressReduction);
+        GameManager.Instance.AddLeben(-stressReduction);
 
         Debug.Log($"Stress wurde um {stressReduction} reduziert!");
     }
