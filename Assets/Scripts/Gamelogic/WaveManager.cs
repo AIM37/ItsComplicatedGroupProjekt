@@ -23,6 +23,10 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private float waveDuration = 60f;
     [SerializeField] private float stressInterval = 10f;
 
+    [Header("Sounds")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip waveCompletedSound;
+
     [Header("Steigende Schwierigkeit pro Welle")]
     [SerializeField] private float extraExSpeedPerWave = 0.4f;
     [SerializeField] private float extraExDamagePerWave = 3f;
@@ -247,6 +251,10 @@ public class WaveManager : MonoBehaviour
                 waveCompletedPopup.gameObject.SetActive(true);
             UpdateWaveCompletedText();
             waveCompletet.SetActive(true);
+            if (audioSource != null && waveCompletedSound != null)
+            {
+                audioSource.PlayOneShot(waveCompletedSound);
+            }
         }
 
         PauseGameplay();
