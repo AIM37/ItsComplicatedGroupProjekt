@@ -13,10 +13,16 @@ public class Child : ScriptableObject
     public float scale = 1f;
     public List<ChildNeed> wantedItems;
     public GameObject ePrompt;
-    public GameObject happyHeart;
-    private float heartDuration;
+    public GameObject happyHeartPrefab;
+    private GameObject happyHeart;
     private bool playerInRange = false;
 
+    public void CreateHearts()
+    {
+        Vector3 offset = new Vector3(0f, 1f, 0f);
+        Vector3 newPosition = position;
+        happyHeart = Instantiate(happyHeartPrefab, newPosition + offset, Quaternion.identity);
+    }
     public void UnofficialUpdate()
     {
 
@@ -47,7 +53,8 @@ public class Child : ScriptableObject
                 {
                     need.SatisfyNeed();
                     GameManager.Instance.CompleteItemTutorial();
-                    var newChild = new GameObject(name);
+                    CreateHearts();
+                    Destroy(happyHeart, 2f);
                     return true;
                 }
             }
