@@ -161,4 +161,9 @@ public class DeliveryManager : MonoBehaviour
     {
         return deliveryTime;
     }
+
+    public bool HasActiveDeliveries()
+    {
+        return activeDeliveries.Count > 0;
+    }
 }

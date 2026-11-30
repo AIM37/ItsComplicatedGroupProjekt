@@ -51,6 +51,7 @@ public class ChildNeed
     public void SatisfyNeed()
     {
         currentStat = Mathf.Max(0f, currentStat + 5f);
+        GameManager.Instance.ChildHappySound();
     }
 
     public float GiveDefaultCurrentStat()

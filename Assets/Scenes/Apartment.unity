@@ -425,8 +425,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -100}
-  m_SizeDelta: {x: 400, y: 60}
+  m_AnchoredPosition: {x: 0, y: -335}
+  m_SizeDelta: {x: 450, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &25103053
 MonoBehaviour:
@@ -2972,7 +2972,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 450, y: 720}
+  m_SizeDelta: {x: 500, y: 910}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &364924914
 MonoBehaviour:
@@ -2994,7 +2994,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1011612838864983220, guid: 31c7873e9ac9e41f39fe95ea9fefc345, type: 3}
+  m_Sprite: {fileID: -4182338999761951562, guid: 30550b86a82d5442a9710177e2e88373, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4571,8 +4571,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 100}
-  m_SizeDelta: {x: 400, y: 60}
+  m_AnchoredPosition: {x: 0, y: -115}
+  m_SizeDelta: {x: 450, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &523663011
 MonoBehaviour:
@@ -5202,8 +5202,10 @@ MonoBehaviour:
   errorColor: {r: 1, g: 0, b: 0, a: 1}
   audioSource: {fileID: 608032437}
   confirmSound: {fileID: 8300000, guid: 85d58b2a289b24763878c47841a6a709, type: 3}
-  errorSound: {fileID: 8300000, guid: 85d58b2a289b24763878c47841a6a709, type: 3}
+  errorSound: {fileID: 8300000, guid: 26b427b8a478e4e618a121bb4f3f9aaa, type: 3}
   slapSound: {fileID: 8300000, guid: 73e4efb56cabb51488233f135bedbfd7, type: 3}
+  happyChildSound: {fileID: 8300000, guid: 3e0676978dc00b343ab30f93e71b0070, type: 3}
+  plopSound: {fileID: 8300000, guid: 54e4d7a0e5e419c49878dbd0d0f1d893, type: 3}
 --- !u!82 &608032437
 AudioSource:
   m_ObjectHideFlags: 0
@@ -7291,7 +7293,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 450, y: 720}
+  m_SizeDelta: {x: 500, y: 910}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &899606795
 CanvasRenderer:
@@ -8003,8 +8005,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 200}
-  m_SizeDelta: {x: 400, y: 60}
+  m_AnchoredPosition: {x: 0, y: 105}
+  m_SizeDelta: {x: 450, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &972010772
 MonoBehaviour:
@@ -8522,8 +8524,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -200}
-  m_SizeDelta: {x: 400, y: 60}
+  m_AnchoredPosition: {x: 0, y: -5}
+  m_SizeDelta: {x: 450, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1047516490
 MonoBehaviour:
@@ -8747,8 +8749,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 400, y: 60}
+  m_AnchoredPosition: {x: 0, y: -225}
+  m_SizeDelta: {x: 450, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1098266764
 MonoBehaviour:
@@ -10537,7 +10539,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -4550600298922340042, guid: a63d6dc71897642429a37f98f890c45b, type: 3}
+  m_Sprite: {fileID: -4550600298922340042, guid: 8a897b3b5886b49fc9e08c5ffe5b9915, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -10587,6 +10589,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhoneShopController
   shopPanel: {fileID: 1874491690}
+  deliveryManager: {fileID: 1622802066}
+  balanceBackgroundSprite: {fileID: -8251228062520480625, guid: 173975cac788340f4b29e79110dfabc8, type: 3}
+  tutorialCanvas: {fileID: 1639429895}
 --- !u!114 &1335356517
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10614,6 +10619,10 @@ MonoBehaviour:
   deliveryManager: {fileID: 1622802066}
   upgradeManager: {fileID: 1335356517}
   playerMovement: {fileID: 1618335360}
+  availableIcon: {fileID: 4685772685688496131, guid: d8109038eed9445afbc1c41075c40eb9, type: 3}
+  purchasedIcon: {fileID: 2455788985842284447, guid: ebf37ef1259694b88acfaa6f8c5dee5a, type: 3}
+  unaffordableIcon: {fileID: 8449069120725796449, guid: 75ee85b00ff734c0e98eb74a2567eb27, type: 3}
+  rowBackgroundSprite: {fileID: 8324219532701169034, guid: 2ae2d1b56314c465387a9be229ccdc7c, type: 3}
 --- !u!4 &1335356519
 Transform:
   m_ObjectHideFlags: 0
@@ -12405,7 +12414,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1602442091
 RectTransform:
   m_ObjectHideFlags: 0
@@ -12438,14 +12447,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.58}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1908468675749996315, guid: 1863b27e6252d4f6f81ad92b9d5cdbc4, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

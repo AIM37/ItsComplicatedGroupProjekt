@@ -18,6 +18,7 @@ public abstract class Collectible : MonoBehaviour
         {
 
              GameManager.Instance.Collect(gameObject);
+            GameManager.Instance.PlopSound();
              
              gameObject.SetActive(false);
         }

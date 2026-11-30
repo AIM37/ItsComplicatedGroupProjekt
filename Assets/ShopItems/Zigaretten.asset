@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88c5dd7ddd4c642c895cc5053def8a07, type: 3}
   m_Name: Zigaretten
   m_EditorClassIdentifier: Assembly-CSharp::ConsumableItem
-  itemName: Zigaretten
-  price: 40
-  description: Distracts your ex for 10 seconds.
-  icon: {fileID: -4550600298922340042, guid: a63d6dc71897642429a37f98f890c45b, type: 3}
+  itemName: Cigarettes
+  price: 30
+  description: Keeps your ex occupied.
+  icon: {fileID: -4550600298922340042, guid: 8a897b3b5886b49fc9e08c5ffe5b9915, type: 3}
   effect: {fileID: 11400000, guid: afcbd7b08f8e14bf38b8d09021a59610, type: 2}
   deliveryPrefab: {fileID: 7279687295218252685, guid: 5584a7155ee5d412e89212468c7f83c9, type: 3}
   applyImmediately: 0

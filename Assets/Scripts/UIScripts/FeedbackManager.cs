@@ -21,8 +21,14 @@ public class FeedbackManager : MonoBehaviour
     [SerializeField] private AudioClip errorSound;
     [Tooltip("Optional: Sound wenn getroffen")]
     [SerializeField] private AudioClip slapSound;
+    [Tooltip("Optional: Sound wenn Child happy")]
+    [SerializeField] private AudioClip happyChildSound;
+
+    [Tooltip("Optional: Sound wenn Item einsammeln")]
+    [SerializeField] private AudioClip plopSound;
 
     private Coroutine hideRoutine;
+    private bool suppressVisualFeedback;
 
     private void Awake()
     {
@@ -45,35 +51,51 @@ public class FeedbackManager : MonoBehaviour
         }
     }
 
+    public static void SetVisualSuppressed(bool suppressed)
+    {
+        if (Instance != null)
+        {
+            Instance.suppressVisualFeedback = suppressed;
+            if (suppressed)
+            {
+                if (Instance.hideRoutine != null)
+                {
+                    Instance.StopCoroutine(Instance.hideRoutine);
+                    Instance.hideRoutine = null;
+                }
+
+                if (Instance.feedbackText != null)
+                    Instance.feedbackText.gameObject.SetActive(false);
+            }
+        }
+    }
+
     public void ShowFeedback(string message, bool success = true)
     {
         if (feedbackText == null) return;
 
-        // 1. Text setzen, einf채rben und einblenden
-        feedbackText.text = message;
-        feedbackText.color = success ? successColor : errorColor;
-        feedbackText.gameObject.SetActive(true);
+        if (!suppressVisualFeedback)
+        {
+            feedbackText.text = message;
+            feedbackText.color = success ? successColor : errorColor;
+            feedbackText.gameObject.SetActive(true);
 
-        // 2. Passenden Sound abspielen
+            if (hideRoutine != null)
+                StopCoroutine(hideRoutine);
+            hideRoutine = StartCoroutine(HideAfterDelay());
+        }
+
         AudioClip clip = success ? confirmSound : errorSound;
         if (audioSource != null && clip != null)
         {
             audioSource.PlayOneShot(clip);
         }
-
-        // 3. Laufenden Ausblende-Timer stoppen und neu starten
-        if (hideRoutine != null)
-        {
-            StopCoroutine(hideRoutine);
-        }
-        hideRoutine = StartCoroutine(HideAfterDelay());
     }
 
-    public void Slap()
-    {
-        audioSource.PlayOneShot(slapSound);
-    }
-
+    public void Slap() => audioSource.PlayOneShot(slapSound);
+    public void ChildHappy() => audioSource.PlayOneShot(happyChildSound);
+    public void Plop() => audioSource.PlayOneShot(plopSound);
+ 
     private IEnumerator HideAfterDelay()
     {
         yield return new WaitForSecondsRealtime(showDuration);
