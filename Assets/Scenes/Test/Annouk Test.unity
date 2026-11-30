@@ -153,6 +153,10 @@ MonoBehaviour:
   deliveryManager: {fileID: 1951528879}
   upgradeManager: {fileID: 3010068}
   playerMovement: {fileID: 260222025}
+  availableIcon: {fileID: 0}
+  purchasedIcon: {fileID: 0}
+  unaffordableIcon: {fileID: 0}
+  rowBackgroundSprite: {fileID: 0}
 --- !u!114 &3010068
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -178,6 +182,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhoneShopController
   shopPanel: {fileID: 1821566431}
+  balanceBackgroundSprite: {fileID: 0}
+  tutorialCanvas: {fileID: 0}
 --- !u!4 &3010070
 Transform:
   m_ObjectHideFlags: 0
@@ -8457,6 +8463,9 @@ MonoBehaviour:
   toySlider: {fileID: 503510561}
   foodSlider: {fileID: 1992548570}
   waveCompletet: {fileID: 2071901168}
+  waveCompletedBackground: {fileID: 0}
+  waveCompletedTitle: {fileID: 0}
+  waveCompletedInstruction: {fileID: 0}
   gameoverText: {fileID: 953153451}
   gameOverImage: {fileID: 0}
   hungerGameOverSprite: {fileID: 0}
@@ -8517,6 +8526,8 @@ MonoBehaviour:
   confirmSound: {fileID: 8300000, guid: 85d58b2a289b24763878c47841a6a709, type: 3}
   errorSound: {fileID: 8300000, guid: 85d58b2a289b24763878c47841a6a709, type: 3}
   slapSound: {fileID: 8300000, guid: 73e4efb56cabb51488233f135bedbfd7, type: 3}
+  happyChildSound: {fileID: 0}
+  plopSound: {fileID: 0}
 --- !u!82 &852874154
 AudioSource:
   m_ObjectHideFlags: 0
@@ -12088,7 +12099,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1183956978
 RectTransform:
   m_ObjectHideFlags: 0
