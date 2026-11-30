@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 31c7873e9ac9e41f39fe95ea9fefc345
+guid: 8a897b3b5886b49fc9e08c5ffe5b9915
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1011612838864983220
-    second: Handy-Rahmen_0
+      213: -4550600298922340042
+    second: Zigaretten_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Handy-Rahmen_0
+      name: Zigaretten_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1552
-        height: 2828
+        width: 112
+        height: 188
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c4b6a399b7706f1f0800000000000000
-      internalID: -1011612838864983220
+      spriteID: 63192f3632509d0c0800000000000000
+      internalID: -4550600298922340042
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Handy-Rahmen_0: -1011612838864983220
+      Zigaretten_0: -4550600298922340042
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
