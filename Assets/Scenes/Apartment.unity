@@ -5204,6 +5204,8 @@ MonoBehaviour:
   confirmSound: {fileID: 8300000, guid: 85d58b2a289b24763878c47841a6a709, type: 3}
   errorSound: {fileID: 8300000, guid: 85d58b2a289b24763878c47841a6a709, type: 3}
   slapSound: {fileID: 8300000, guid: 73e4efb56cabb51488233f135bedbfd7, type: 3}
+  happyChildSound: {fileID: 8300000, guid: 3e0676978dc00b343ab30f93e71b0070, type: 3}
+  plopSound: {fileID: 8300000, guid: 54e4d7a0e5e419c49878dbd0d0f1d893, type: 3}
 --- !u!82 &608032437
 AudioSource:
   m_ObjectHideFlags: 0

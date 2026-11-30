@@ -24,6 +24,9 @@ public class FeedbackManager : MonoBehaviour
     [Tooltip("Optional: Sound wenn Child happy")]
     [SerializeField] private AudioClip happyChildSound;
 
+    [Tooltip("Optional: Sound wenn Item einsammeln")]
+    [SerializeField] private AudioClip plopSound;
+
     private Coroutine hideRoutine;
 
     private void Awake()
@@ -73,7 +76,8 @@ public class FeedbackManager : MonoBehaviour
 
     public void Slap() => audioSource.PlayOneShot(slapSound);
     public void ChildHappy() => audioSource.PlayOneShot(happyChildSound);
-
+    public void Plop() => audioSource.PlayOneShot(plopSound);
+ 
     private IEnumerator HideAfterDelay()
     {
         yield return new WaitForSecondsRealtime(showDuration);
