@@ -26,6 +26,7 @@ public class ExPartnerAI : MonoBehaviour
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
     private Transform player;
+    private PlayerMovement playerMovement;
     private Vector2 direction;
     private float changeDirectionTime;
     private float pauseEndTime;
@@ -37,6 +38,7 @@ public class ExPartnerAI : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         player = originalPlayer.transform;
+        playerMovement = originalPlayer.GetComponent<PlayerMovement>();
 
         if (spriteRenderer != null)
         {
@@ -189,7 +191,10 @@ public class ExPartnerAI : MonoBehaviour
         GameManager.Instance.AddHealth(-damage);
         GameManager.Instance.SlapSound();
         //GameManager.Instance.CameraShake(0.1f, 0.07f);
-
+        if (playerMovement != null)
+        {
+            playerMovement.ApplyKnockback(rb.position);
+        }
         // Nach einem Treffer geht der ExPartner in den Zustand "Pause" (Grau)
         currentState = State.Pause;
         pauseEndTime = Time.time + damageCooldown;
