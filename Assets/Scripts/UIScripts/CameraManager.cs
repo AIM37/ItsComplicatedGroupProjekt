@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-//Funktioniert momentan nicht
+//Funktioniert nicht, weil irgendjemand unseren Raum in eine Ui verwandelt hat
 public class CameraManager : MonoBehaviour
 {
     public IEnumerator Shake(float duration, float strenght)
