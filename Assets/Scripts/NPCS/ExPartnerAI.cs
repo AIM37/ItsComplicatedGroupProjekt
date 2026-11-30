@@ -16,7 +16,7 @@ public class ExPartnerAI : MonoBehaviour
     [SerializeField] private float detectionRange = 5f;
     [SerializeField] private LayerMask obstacleLayer;
 
-    [SerializeField] private int stressDamage = 15;
+    [SerializeField] private int damage = 15;
     [SerializeField] private float damageCooldown = 2f;
     [SerializeField] private GameObject originalPlayer;
 
@@ -166,7 +166,7 @@ public class ExPartnerAI : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            TryCauseStress();
+            TryCauseDamage();
         }
         else
         {
@@ -178,16 +178,16 @@ public class ExPartnerAI : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            TryCauseStress();
+            TryCauseDamage();
         }
     }
 
-    private void TryCauseStress()
+    private void TryCauseDamage()
     {
         if (currentState == State.Pause)
             return;
 
-        GameManager.Instance.AddLeben(stressDamage);
+        GameManager.Instance.AddHealth(-damage);
 
         // Nach einem Treffer geht der ExPartner in den Zustand "Pause" (Grau)
         currentState = State.Pause;
@@ -207,7 +207,7 @@ public class ExPartnerAI : MonoBehaviour
     public void IncreaseDifficulty(float extraSpeed, int extraDamage)
     {
         moveSpeed += extraSpeed;
-        stressDamage += extraDamage;
+        damage += extraDamage;
         currentState = State.Patrol;
         ChooseNewDirection();
     }

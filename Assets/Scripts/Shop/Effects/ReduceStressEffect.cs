@@ -6,12 +6,12 @@ using UnityEngine;
     
 public class ReduceStressEffect : ItemEffect
 {
-    [SerializeField] private int stressReduction = 25;
+    [SerializeField] private int HealthIncrease = 25;
 
     public override void ApplyEffect(GameObject target)
     {
-        GameManager.Instance.AddLeben(-stressReduction);
+        GameManager.Instance.AddHealth(HealthIncrease);
 
-        Debug.Log($"Stress wurde um {stressReduction} reduziert!");
+        Debug.Log($"Stress wurde um {HealthIncrease} reduziert!");
     }
 }

@@ -36,7 +36,7 @@ public class GameManager : MonoBehaviour
 
     public void Collect(GameObject resource) => playerManager.Collect(resource);
 
-    public void AddLeben(int amount) => playerManager.AddLeben(amount);
+    public void AddHealth(int amount) => playerManager.AddHealth(amount);
 
     public void PauseGameplay() => waveManager.PauseGameplay();
 
@@ -52,14 +52,9 @@ public class GameManager : MonoBehaviour
         return waveManager.GetClockTimeAfterSeconds(additionalSeconds);
     }
 
-    public int GetStress()
+    public int GetHealth()
     {
-        return playerManager.GetLeben();
-    }
-
-    public int GetMaxStress()
-    {
-        return playerManager.GetMaxLeben();
+        return playerManager.GetHealth();
     }
 
     public int GetMoney()

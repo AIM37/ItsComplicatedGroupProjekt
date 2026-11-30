@@ -108,7 +108,7 @@ public class WaveManager : MonoBehaviour
     private void UpdateUI()
     {
         moneyText.text = $"{GameManager.Instance.GetMoney()}€";
-        stressSlider.value = GameManager.Instance.GetStress();
+        stressSlider.value = GameManager.Instance.GetHealth();
         List<ChildNeed> allNeeds = GameManager.Instance.GetChildValue1();
         toySlider.value = allNeeds[0].currentStat;
         foodSlider.value = allNeeds[1].currentStat;
@@ -117,7 +117,7 @@ public class WaveManager : MonoBehaviour
 
     private bool LostWave()
     {
-        if (GameManager.Instance.GetStress() >= GameManager.Instance.GetMaxStress())return true; 
+        if (GameManager.Instance.GetHealth() <= 0)return true; 
         if (GameManager.Instance.CheckForSadChild())return true;
 
         return false;
@@ -129,7 +129,7 @@ public class WaveManager : MonoBehaviour
         exPartner.IncreaseDifficulty(extraExSpeedPerWave * Mathf.Sqrt(currentWave), Mathf.RoundToInt(extraExDamagePerWave * Mathf.Sqrt(currentWave)));
         resourceSpawner.IncreaseSpawnTime(extraSpawnDelayPerWave * Mathf.Sqrt(currentWave));
 
-        GameManager.Instance.AddLeben(-15);
+        GameManager.Instance.AddHealth(15);
 
         timeLeft = waveDuration;
         waveRunning = true;

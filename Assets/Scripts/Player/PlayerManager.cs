@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class PlayerManager : MonoBehaviour
 {
-    private const int maxLeben = 100;
-    [SerializeField][Range(0, maxLeben)] private int leben = 50;
+    private const int maxHealth = 100;
+    [SerializeField][Range(0, maxHealth)] private int health = 50;
     [SerializeField] private Inventory inventory;
 
     public void Collect(GameObject item)
@@ -26,19 +26,14 @@ public class PlayerManager : MonoBehaviour
         }
     }
 
-    public void AddLeben(int amount)
+    public void AddHealth(int amount)
     {
-        leben = Mathf.Clamp(leben + amount, 0, 100);
+        health = Mathf.Clamp(health + amount, 0, 100);
     }
 
-    public int GetLeben()
+    public int GetHealth()
     {
-        return leben;
-    }
-
-    public int GetMaxLeben()
-    {
-        return maxLeben;
+        return health;
     }
 
     public Inventory GetInventory()
