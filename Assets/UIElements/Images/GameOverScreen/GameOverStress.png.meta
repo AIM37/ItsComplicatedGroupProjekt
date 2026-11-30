@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: d48f6480666724f6c949a99bcff70691
+guid: 8b7e9ba58f9cb4019867ad4e4a61e2c6
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8383824929196212087
-    second: GameOverElement_0
+      213: -9203267827883853146
+    second: GameOverStress_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,7 +115,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: GameOverElement_0
+      name: GameOverStress_0
       rect:
         serializedVersion: 2
         x: 866
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 980023475aba6ab80800000000000000
-      internalID: -8383824929196212087
+      spriteID: 6aab33aebac674080800000000000000
+      internalID: -9203267827883853146
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      GameOverElement_0: -8383824929196212087
+      GameOverStress_0: -9203267827883853146
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -19,6 +19,8 @@ public class FeedbackManager : MonoBehaviour
     [SerializeField] private AudioClip confirmSound;
     [Tooltip("Optional: Sound bei Fehlern (z.B. nicht genug Geld)")]
     [SerializeField] private AudioClip errorSound;
+    [Tooltip("Optional: Sound wenn getroffen")]
+    [SerializeField] private AudioClip slapSound;
 
     private Coroutine hideRoutine;
 
@@ -65,6 +67,11 @@ public class FeedbackManager : MonoBehaviour
             StopCoroutine(hideRoutine);
         }
         hideRoutine = StartCoroutine(HideAfterDelay());
+    }
+
+    public void Slap()
+    {
+        audioSource.PlayOneShot(slapSound);
     }
 
     private IEnumerator HideAfterDelay()

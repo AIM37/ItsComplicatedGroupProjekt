@@ -19,6 +19,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private WaveManager waveManager;
     [SerializeField] private PhoneShopController phoneShopController;
     [SerializeField] private BackgroundMusic backgroundMusic;
+    [SerializeField] private FeedbackManager feedbackManager;
     //[SerializeField] private CameraManager cameraManager;
 
     private void Awake()
@@ -112,6 +113,8 @@ public class GameManager : MonoBehaviour
     public void CompleteItemTutorial() => childManager.CompleteTutorial();
 
     public void UpdateText(InventoryEntry entry) => playerManager.GetInventory().TextChange(entry);
+
+    public void SlapSound() => feedbackManager.Slap();
 
     public bool AllowPause()
     {
