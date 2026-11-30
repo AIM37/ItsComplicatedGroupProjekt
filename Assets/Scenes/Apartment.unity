@@ -1955,7 +1955,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &199417044
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5203,6 +5203,7 @@ MonoBehaviour:
   audioSource: {fileID: 608032437}
   confirmSound: {fileID: 8300000, guid: 85d58b2a289b24763878c47841a6a709, type: 3}
   errorSound: {fileID: 8300000, guid: 85d58b2a289b24763878c47841a6a709, type: 3}
+  slapSound: {fileID: 8300000, guid: 73e4efb56cabb51488233f135bedbfd7, type: 3}
 --- !u!82 &608032437
 AudioSource:
   m_ObjectHideFlags: 0
@@ -14644,6 +14645,7 @@ MonoBehaviour:
   waveManager: {fileID: 1670017277}
   phoneShopController: {fileID: 1335356516}
   backgroundMusic: {fileID: 486073460}
+  feedbackManager: {fileID: 608032436}
 --- !u!1 &1793734804
 GameObject:
   m_ObjectHideFlags: 0
