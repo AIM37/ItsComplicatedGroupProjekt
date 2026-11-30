@@ -21,7 +21,6 @@ public class Food : Collectible
                 }
             }
         }
-
         return false;
     }
 }

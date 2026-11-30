@@ -117,6 +117,7 @@ public class GameManager : MonoBehaviour
     public void SlapSound() => feedbackManager.Slap();
     public void ChildHappySound() => feedbackManager.ChildHappy();
     public void PlopSound() => feedbackManager.Plop();
+    public void ErrorSound() => feedbackManager.ErrorSound();
 
     public bool AllowPause()
     {

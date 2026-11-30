@@ -95,6 +95,7 @@ public class FeedbackManager : MonoBehaviour
     public void Slap() => audioSource.PlayOneShot(slapSound);
     public void ChildHappy() => audioSource.PlayOneShot(happyChildSound);
     public void Plop() => audioSource.PlayOneShot(plopSound);
+    public void ErrorSound() => audioSource.PlayOneShot(errorSound);
  
     private IEnumerator HideAfterDelay()
     {

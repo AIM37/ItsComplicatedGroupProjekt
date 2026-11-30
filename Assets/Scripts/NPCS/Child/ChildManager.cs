@@ -32,9 +32,7 @@ public class ChildManager : MonoBehaviour
         }
         if (tutorialStarted && !tutorialCompleted && tutorialChild != null)
         {
-            tutorialArrows[tutorialChild].SetActive(
-                !tutorialChild.GivePlayerInRange()
-            );
+            tutorialArrows[tutorialChild].SetActive(!tutorialChild.GivePlayerInRange());
         }
     }
 

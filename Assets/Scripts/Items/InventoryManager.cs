@@ -38,7 +38,10 @@ public class InventoryManager : MonoBehaviour
     {
         if (!IsNearWorkDesk())
         {
-            currentItem.item.GetComponent<Collectible>().UseItem(currentItem.item);
+            if (!IsNearChild(currentItem))
+            {
+                UseCurrentItem(currentItem);
+            }
 
             List<InventoryEntry> items = GameManager.Instance.GetInventory().GetInventoryList();
             if (items.Count == 0) return;
@@ -48,11 +51,34 @@ public class InventoryManager : MonoBehaviour
         GameManager.Instance.UpdateText(currentItem);
     }
 
+    private static void UseCurrentItem(InventoryEntry currentItem) => currentItem.item.GetComponent<Collectible>().UseItem(currentItem.item);
+
+    private bool IsNearChild(InventoryEntry currentItem)
+    {
+        var allChilder = GameManager.Instance.GetAllChildren();
+        foreach (Child child in allChilder) //es sollte bestenfalls immer nur ein Kind auf einmal in reichweite sein
+        {
+            if (child.GivePlayerInRange())
+            {
+                foreach (ChildNeed need in child.wantedItems)
+                {
+                    if (need.neededItem.name == currentItem.item.name.Replace("(Clone)", "").Trim())
+                    {
+                        UseCurrentItem(currentItem);
+                        GameManager.Instance.PlopSound();
+                    }
+                }
+                GameManager.Instance.ErrorSound();
+                return true;
+            }
+        }
+        return false;
+    }
+
 
     private bool IsNearWorkDesk()
     {
-        Collider2D[] nearbyColliders =
-            Physics2D.OverlapCircleAll(transform.position, 0.2f);
+        Collider2D[] nearbyColliders = Physics2D.OverlapCircleAll(transform.position, 0.2f);
 
         foreach (Collider2D collider in nearbyColliders)
         {

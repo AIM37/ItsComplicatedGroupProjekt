@@ -20,7 +20,6 @@ public class Toy : Collectible
                 }
             }
         }
-
         return false;
     }
 }
