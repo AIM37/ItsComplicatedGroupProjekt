@@ -37,16 +37,20 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Slider toySlider;
     [SerializeField] private UnityEngine.UI.Slider foodSlider;
     [SerializeField] private GameObject waveCompletet;
+    [SerializeField] private GameObject gameOverCanvas;
     [SerializeField] private Sprite waveCompletedBackground;
     [SerializeField] private TMP_Text waveCompletedTitle;
     [SerializeField] private TMP_Text waveCompletedInstruction;
-    [SerializeField] private GameObject gameoverText;
 
-    [Header("Game Over Artwork")]
-    [SerializeField] private UnityEngine.UI.Image gameOverImage;
+    [Header("Game Over Screens")]
     [SerializeField] private Sprite hungerGameOverSprite;
     [SerializeField] private Sprite funGameOverSprite;
     [SerializeField] private Sprite stressGameOverSprite;
+    [SerializeField] private Button startNewGameButton;
+
+    private GameObject gameOverImageObject;
+    private Image gameOverImage;
+    private Transform waveCompletedPopup;
 
     [Header("Andere Systeme")]
     [SerializeField] private ResourceSpawner resourceSpawner;
@@ -64,8 +68,16 @@ public class WaveManager : MonoBehaviour
         // Keep the completion popup hidden even if it was left enabled in the scene.
         if (waveCompletet != null)
             waveCompletet.SetActive(false);
+        if (gameOverCanvas != null)
+            gameOverCanvas.SetActive(false);
 
         SetupWaveCompletedScreen();
+        SetupGameOverScreenImage();
+        if (startNewGameButton != null)
+        {
+            startNewGameButton.gameObject.SetActive(false);
+            startNewGameButton.onClick.AddListener(RestartCurrentScene);
+        }
         timeLeft = waveDuration;
 
         Time.timeScale = 1f;
@@ -221,11 +233,18 @@ public class WaveManager : MonoBehaviour
 
         if (!won)
         {
-            gameoverText.SetActive(true);
             ShowGameOverPanel(reason);
         }
         else
         {
+            if (gameOverCanvas != null)
+                gameOverCanvas.SetActive(false);
+            if (gameOverImageObject != null)
+                gameOverImageObject.SetActive(false);
+            if (startNewGameButton != null)
+                startNewGameButton.gameObject.SetActive(false);
+            if (waveCompletedPopup != null)
+                waveCompletedPopup.gameObject.SetActive(true);
             UpdateWaveCompletedText();
             waveCompletet.SetActive(true);
         }
@@ -243,8 +262,48 @@ public class WaveManager : MonoBehaviour
             _ => null
         };
 
-        if (gameOverImage != null && selectedSprite != null)
-            gameOverImage.sprite = selectedSprite;
+        if (gameOverImage == null || selectedSprite == null)
+        {
+            Debug.LogError($"No Game Over Screen assigned for death reason: {reason}.", this);
+            return;
+        }
+
+        if (waveCompletet != null)
+            waveCompletet.SetActive(false);
+        gameOverImage.sprite = selectedSprite;
+        gameOverImageObject.SetActive(true);
+        if (startNewGameButton != null)
+            startNewGameButton.gameObject.SetActive(true);
+        gameOverCanvas.SetActive(true);
+    }
+
+    private void SetupGameOverScreenImage()
+    {
+        if (gameOverCanvas == null)
+            return;
+
+        gameOverImageObject = new GameObject("GameOverScreenImage",
+            typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        gameOverImageObject.transform.SetParent(gameOverCanvas.transform, false);
+        RectTransform rect = gameOverImageObject.GetComponent<RectTransform>();
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+        rect.localScale = Vector3.one;
+
+        gameOverImage = gameOverImageObject.GetComponent<Image>();
+        gameOverImage.color = Color.white;
+        gameOverImage.preserveAspect = true;
+        gameOverImage.raycastTarget = true;
+        gameOverImageObject.SetActive(false);
+        gameOverImageObject.transform.SetAsFirstSibling();
+    }
+
+    private void RestartCurrentScene()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     private void SetupWaveCompletedScreen()
@@ -275,6 +334,7 @@ public class WaveManager : MonoBehaviour
             Debug.LogWarning("WaveCompleted Canvas needs a child named 'PopUp'.");
             return;
         }
+        waveCompletedPopup = popup;
 
         RectTransform popupRect = popup.GetComponent<RectTransform>();
         if (popupRect != null)
