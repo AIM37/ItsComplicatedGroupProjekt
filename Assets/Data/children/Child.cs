@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
+using static UnityEngine.RuleTile.TilingRuleOutput;
 
 [CreateAssetMenu(fileName = "Child", menuName = "Scriptable Objects/Child")]
 public class Child : ScriptableObject
@@ -12,6 +13,8 @@ public class Child : ScriptableObject
     public float scale = 1f;
     public List<ChildNeed> wantedItems;
     public GameObject ePrompt;
+    public GameObject happyHeart;
+    private float heartDuration;
     private bool playerInRange = false;
 
     public void UnofficialUpdate()
@@ -32,6 +35,24 @@ public class Child : ScriptableObject
                 need.giveTimer -= Time.deltaTime;
             }
         }
+    }
+
+    public bool satisfyNeedCheck(string itemName)
+    {
+        if (GivePlayerInRange())
+        {
+            foreach (ChildNeed need in wantedItems)
+            {
+                if (need.neededItem.name == itemName)
+                {
+                    need.SatisfyNeed();
+                    GameManager.Instance.CompleteItemTutorial();
+                    var newChild = new GameObject(name);
+                    return true;
+                }
+            }
+        }
+        return false;
     }
     public void activePlayerInRange() => playerInRange = true;
     public void deactivePlayerInRange() => playerInRange = false;
