@@ -46,7 +46,7 @@ public class Menu : MonoBehaviour
 
     public void StartGame()
     {
-        SceneManager.LoadScene("Apartment");
+        SceneManager.LoadScene("Onboarding");
     }
 
     public void EndGame()
