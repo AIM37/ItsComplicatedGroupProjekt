@@ -13,11 +13,13 @@ public class GameManager : MonoBehaviour
 
     [Header("Gameobjects")]
 
+    //Man hätte das ganze mit Events machen sollen, aber wir haben das zu spät gemerkt
     [SerializeField] private PlayerManager playerManager;
     [SerializeField] private ChildManager childManager;
     [SerializeField] private WaveManager waveManager;
     [SerializeField] private PhoneShopController phoneShopController;
     [SerializeField] private BackgroundMusic backgroundMusic;
+    //[SerializeField] private CameraManager cameraManager;
 
     private void Awake()
     {
@@ -118,6 +120,7 @@ public class GameManager : MonoBehaviour
 
     public void ActivateMusic() => backgroundMusic.CheckForActivateMusic();
     public void MuteMusic() => backgroundMusic.CheckForMuteMusic();
+    //public void CameraShake(float duration, float strenght) => StartCoroutine(cameraManager.Shake(duration, strenght));
 
 
     private void CheckForNullables()
@@ -125,6 +128,4 @@ public class GameManager : MonoBehaviour
         if (playerManager == null) throw new InvalidOperationException(nameof(playerManager) + " fehlt");
         if (childManager == null) throw new InvalidOperationException(nameof(childManager) + " fehlt");
     }
-
-
 }

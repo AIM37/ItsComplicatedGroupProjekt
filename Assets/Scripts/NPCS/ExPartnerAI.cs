@@ -184,10 +184,10 @@ public class ExPartnerAI : MonoBehaviour
 
     private void TryCauseDamage()
     {
-        if (currentState == State.Pause)
-            return;
+        if (currentState == State.Pause) return;
 
         GameManager.Instance.AddHealth(-damage);
+        //GameManager.Instance.CameraShake(0.1f, 0.07f);
 
         // Nach einem Treffer geht der ExPartner in den Zustand "Pause" (Grau)
         currentState = State.Pause;
