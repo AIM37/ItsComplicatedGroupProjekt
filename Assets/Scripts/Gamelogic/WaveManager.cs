@@ -37,6 +37,9 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Slider toySlider;
     [SerializeField] private UnityEngine.UI.Slider foodSlider;
     [SerializeField] private GameObject waveCompletet;
+    [SerializeField] private Sprite waveCompletedBackground;
+    [SerializeField] private TMP_Text waveCompletedTitle;
+    [SerializeField] private TMP_Text waveCompletedInstruction;
     [SerializeField] private GameObject gameoverText;
 
     [Header("Game Over Artwork")]
@@ -58,6 +61,11 @@ public class WaveManager : MonoBehaviour
     private void Start()
     {
         CheckForNullables();
+        // Keep the completion popup hidden even if it was left enabled in the scene.
+        if (waveCompletet != null)
+            waveCompletet.SetActive(false);
+
+        SetupWaveCompletedScreen();
         timeLeft = waveDuration;
 
         Time.timeScale = 1f;
@@ -218,6 +226,7 @@ public class WaveManager : MonoBehaviour
         }
         else
         {
+            UpdateWaveCompletedText();
             waveCompletet.SetActive(true);
         }
 
@@ -236,6 +245,73 @@ public class WaveManager : MonoBehaviour
 
         if (gameOverImage != null && selectedSprite != null)
             gameOverImage.sprite = selectedSprite;
+    }
+
+    private void SetupWaveCompletedScreen()
+    {
+        if (waveCompletet == null)
+            return;
+
+        RectTransform screenRect = waveCompletet.GetComponent<RectTransform>();
+        if (screenRect != null)
+        {
+            screenRect.localScale = Vector3.one;
+            screenRect.anchorMin = Vector2.zero;
+            screenRect.anchorMax = Vector2.one;
+            screenRect.anchoredPosition = Vector2.zero;
+            screenRect.sizeDelta = Vector2.zero;
+        }
+
+        Canvas screenCanvas = waveCompletet.GetComponent<Canvas>();
+        if (screenCanvas != null)
+        {
+            screenCanvas.overrideSorting = true;
+            screenCanvas.sortingOrder = short.MaxValue;
+        }
+
+        Transform popup = waveCompletet.transform.Find("PopUp");
+        if (popup == null)
+        {
+            Debug.LogWarning("WaveCompleted Canvas needs a child named 'PopUp'.");
+            return;
+        }
+
+        RectTransform popupRect = popup.GetComponent<RectTransform>();
+        if (popupRect != null)
+        {
+            popupRect.localScale = Vector3.one;
+            popupRect.anchorMin = new Vector2(0.5f, 0.5f);
+            popupRect.anchorMax = new Vector2(0.5f, 0.5f);
+            popupRect.pivot = new Vector2(0.5f, 0.5f);
+            popupRect.anchoredPosition = Vector2.zero;
+            popupRect.sizeDelta = new Vector2(760f, 430f);
+        }
+
+        Image background = popup.GetComponent<Image>();
+        if (background != null)
+        {
+            background.sprite = waveCompletedBackground;
+            background.color = Color.white;
+            background.type = Image.Type.Simple;
+            background.preserveAspect = true;
+            background.raycastTarget = true;
+        }
+        else
+        {
+            Debug.LogWarning("WaveCompleted PopUp needs an Image component.");
+        }
+
+        Transform oldPopup = popup.Find("PopUp");
+        if (oldPopup != null)
+            oldPopup.gameObject.SetActive(false);
+
+        UpdateWaveCompletedText();
+    }
+
+    private void UpdateWaveCompletedText()
+    {
+        if (waveCompletedTitle != null)
+            waveCompletedTitle.text = $"Wave {currentWave} Completed!";
     }
 
     public void PauseGameplay()

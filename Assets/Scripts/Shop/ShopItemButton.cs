@@ -105,7 +105,7 @@ public class ShopItemButton : MonoBehaviour
 
         resultState = success ? PurchasedState : UnaffordableState;
         hasPurchaseResult = true;
-        resultVisibleUntil = success ? 0f : Time.unscaledTime + 2f;
+        resultVisibleUntil = Time.unscaledTime + (success ? 5f : 2f);
         RefreshStatusIndicator();
     }
 
@@ -170,8 +170,7 @@ public class ShopItemButton : MonoBehaviour
         if (statusImage == null || statusGlyph == null || shopManager == null || item == null)
             return;
 
-        int state = hasPurchaseResult &&
-                    (resultState != UnaffordableState || Time.unscaledTime < resultVisibleUntil)
+        int state = hasPurchaseResult && Time.unscaledTime < resultVisibleUntil
             ? resultState
             : AvailableState;
 

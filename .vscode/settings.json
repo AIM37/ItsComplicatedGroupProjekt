@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "ItsComplicatedGroupProjekt.slnx"
+    "dotnet.defaultSolution": "ItsComplicatedGroupProjekt-2026-11-24-16-52-32.slnx"
 }
