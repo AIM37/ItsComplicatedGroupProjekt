@@ -37,13 +37,22 @@ public class GameManager : MonoBehaviour
         //GiveAllValues();
     }
 
+
     public void Collect(GameObject resource) => playerManager.Collect(resource);
 
     public void AddHealth(int amount) => playerManager.AddHealth(amount);
 
-    public void PauseGameplay() => waveManager.PauseGameplay();
+    public void PauseGameplay()
+    {
+        waveManager.PauseGameplay();
+        Time.timeScale = 0f;
+    }
 
-    public void ResumeGameplay() => waveManager.ResumeGameplay();
+    public void ResumeGameplay()
+    {
+        waveManager.ResumeGameplay();
+        Time.timeScale = 1f;
+    }
 
     public bool GetWaveRunning()
     {
