@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private ChildManager childManager;
     [SerializeField] private WaveManager waveManager;
     [SerializeField] private PhoneShopController phoneShopController;
+    [SerializeField] private BackgroundMusic backgroundMusic;
 
     private void Awake()
     {
@@ -119,6 +120,9 @@ public class GameManager : MonoBehaviour
     {
         return waveManager.AllowPause();
     }
+
+    public void ActivateMusic() => backgroundMusic.CheckForActivateMusic();
+    public void MuteMusic() => backgroundMusic.CheckForMuteMusic();
 
 
     private void CheckForNullables()

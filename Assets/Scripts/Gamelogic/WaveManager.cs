@@ -96,6 +96,7 @@ public class WaveManager : MonoBehaviour
     public void CheckIfLastWave()
     {
         allowPause = true;
+        GameManager.Instance.ActivateMusic();
         if (lastWaveWon)
         {
             StartNextWave();
@@ -181,6 +182,8 @@ public class WaveManager : MonoBehaviour
         waveRunning = false;
         lastWaveWon = won;
         allowPause = false;
+        GameManager.Instance.MuteMusic();
+
 
         if (!won)
         {
