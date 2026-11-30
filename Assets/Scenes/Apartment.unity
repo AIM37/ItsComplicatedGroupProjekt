@@ -2860,6 +2860,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Menu
   menuScreen: {fileID: 211374287}
   phoneShopController: {fileID: 1335356516}
+  rulesScreen: {fileID: 0}
 --- !u!4 &258559397
 Transform:
   m_ObjectHideFlags: 0
@@ -5421,6 +5422,7 @@ MonoBehaviour:
   slapSound: {fileID: 8300000, guid: 73e4efb56cabb51488233f135bedbfd7, type: 3}
   happyChildSound: {fileID: 8300000, guid: 3e0676978dc00b343ab30f93e71b0070, type: 3}
   plopSound: {fileID: 8300000, guid: 54e4d7a0e5e419c49878dbd0d0f1d893, type: 3}
+  cashSound: {fileID: 8300000, guid: 6bed50b3d72417847adf93b6cf8da8ac, type: 3}
 --- !u!82 &608032437
 AudioSource:
   m_ObjectHideFlags: 0

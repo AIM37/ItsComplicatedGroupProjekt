@@ -127,6 +127,7 @@ public class GameManager : MonoBehaviour
     public void ChildHappySound() => feedbackManager.ChildHappy();
     public void PlopSound() => feedbackManager.Plop();
     public void ErrorSound() => feedbackManager.ErrorSound();
+    public void CashSound() => feedbackManager.CashSound();
 
     public bool AllowPause()
     {

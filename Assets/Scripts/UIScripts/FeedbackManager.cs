@@ -27,6 +27,9 @@ public class FeedbackManager : MonoBehaviour
     [Tooltip("Optional: Sound wenn Item einsammeln")]
     [SerializeField] private AudioClip plopSound;
 
+    [Tooltip("Optional: Sound wenn Geld verdient")]
+    [SerializeField] private AudioClip cashSound;
+
     private Coroutine hideRoutine;
     private bool suppressVisualFeedback;
 
@@ -96,6 +99,7 @@ public class FeedbackManager : MonoBehaviour
     public void ChildHappy() => audioSource.PlayOneShot(happyChildSound);
     public void Plop() => audioSource.PlayOneShot(plopSound);
     public void ErrorSound() => audioSource.PlayOneShot(errorSound);
+    public void CashSound() => audioSource?.PlayOneShot(cashSound);
  
     private IEnumerator HideAfterDelay()
     {

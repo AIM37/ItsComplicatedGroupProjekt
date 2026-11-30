@@ -55,6 +55,7 @@ public class WorkDesk : MonoBehaviour
             {
                 GameManager.Instance.GetInventory().AddMoney(moneyReward);
                 progress = 0f;
+                GameManager.Instance.CashSound();
             }
         }
         else
