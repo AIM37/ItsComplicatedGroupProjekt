@@ -7,6 +7,7 @@ public class Menu : MonoBehaviour
 {
     [SerializeField] private GameObject? menuScreen;
     [SerializeField] private PhoneShopController? phoneShopController;
+    [SerializeField] private GameObject? rulesScreen;
     private bool menuOpen;
 
 
@@ -26,6 +27,18 @@ public class Menu : MonoBehaviour
                 }
             }
         }
+    }
+
+    public void OpenRules()
+    {
+        menuScreen.SetActive(false);
+        rulesScreen.SetActive(true);
+    }
+
+    public void CloseRules()
+    {
+        rulesScreen.SetActive(false);
+        menuScreen.SetActive(true);
     }
 
     public void ToggleMenu()
