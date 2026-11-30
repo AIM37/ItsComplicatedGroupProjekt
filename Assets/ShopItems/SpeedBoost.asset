@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2ce29ce14145494cacb6c440f4a9c1a, type: 3}
   m_Name: SpeedBoost
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeItem
-  itemName: SpeedBoost
-  price: 60
-  description: Increases your movement speed.
-  icon: {fileID: 906388131340123023, guid: 2f39385bbb1a2448f8d072e1e74f4382, type: 3}
+  itemName: Speedboost
+  price: 50
+  description: Increases walking speed.
+  icon: {fileID: -8388906380880477034, guid: 5197823c64e0644bfbebbaf7d39185a5, type: 3}
   effect: {fileID: 11400000, guid: a2445216c763c47709283fa885ab212a, type: 2}
   maxLevel: 3

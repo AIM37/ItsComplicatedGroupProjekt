@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88c5dd7ddd4c642c895cc5053def8a07, type: 3}
   m_Name: KinderEssen
   m_EditorClassIdentifier: Assembly-CSharp::ConsumableItem
-  itemName: KinderEssen
+  itemName: Children Food
   price: 10
-  description: Restores a child's hunger need. +5
-  icon: {fileID: -284969209620187102, guid: c13417ada0f904c7dbda167f2dd3e25b, type: 3}
+  description: Feeds your child.
+  icon: {fileID: -284969209620187102, guid: b76acd9418dfe4d8eb3cc1ea5765c9ce, type: 3}
   effect: {fileID: 0}
   deliveryPrefab: {fileID: 7279687295218252685, guid: a5b33572093b745d38c2353566ad9116, type: 3}
   applyImmediately: 0

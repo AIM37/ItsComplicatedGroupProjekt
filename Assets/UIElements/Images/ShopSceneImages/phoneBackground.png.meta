@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b3f6b3c907fe540faad7320736e6e6a4
+guid: 30550b86a82d5442a9710177e2e88373
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7601977294475659884
-    second: Zigarette_0
+      213: -4182338999761951562
+    second: phoneBackground_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Zigarette_0
+      name: phoneBackground_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 132
-        height: 132
+        width: 1552
+        height: 2828
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c6a8ec38216af7960800000000000000
-      internalID: 7601977294475659884
+      spriteID: 6b42de4b6d855f5c0800000000000000
+      internalID: -4182338999761951562
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Zigarette_0: 7601977294475659884
+      phoneBackground_0: -4182338999761951562
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
