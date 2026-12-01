@@ -16213,7 +16213,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62700bc6400a94048b8dea16d5b7e77e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveManager
-  waveDuration: 90
+  waveDuration: 60
   stressInterval: 15
   audioSource: {fileID: 1670017279}
   waveCompletedSound: {fileID: 8300000, guid: 1a0daa5ae6dca406b87df9b32c94fcf3, type: 3}

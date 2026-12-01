@@ -1,6 +1,3 @@
-using UnityEngine;
-using static UnityEditor.Progress;
-
 public class Money : Collectible
 {
     public override bool instantUse => true;
